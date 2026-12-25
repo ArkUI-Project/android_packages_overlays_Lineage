@@ -1,0 +1,15 @@
+// SPDX-License-Identifier: Apache-2.0
+
+
+license {
+    name: "arkui_misans_font_license",
+    license_kinds: ["legacy_proprietary"],
+    license_text: ["MiSans-LICENSE.txt"],
+}
+
+prebuilt_font {
+    name: "MiSansVF.ttf",
+    src: "MiSansVF.ttf",
+    product_specific: true,
+    licenses: ["arkui_misans_font_license"],
+}
