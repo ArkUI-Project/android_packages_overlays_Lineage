@@ -6,6 +6,20 @@
 prebuilt_etc {
     name: "fonts_customization.xml",
 
-    src: "fonts_customization.xml",
+    src: select(soong_config_variable("arkui_fonts", "with_misans"), {
+        true: ":arkui_fonts_customization_with_misans_source",
+        default: "fonts_customization.xml",
+    }),
+    filename: "fonts_customization.xml",
     product_specific: true,
+}
+
+// Optional variant; the default system font configuration references no bundled MiSans files.
+genrule {
+    name: "arkui_fonts_customization_with_misans_source",
+    srcs: ["fonts_customization.xml", "arkui-misans-families.xml.inc"],
+    out: ["fonts_customization_with_misans.xml"],
+    cmd: "(head -n -1 $(location fonts_customization.xml); " +
+        "cat $(location arkui-misans-families.xml.inc); " +
+        "tail -n 1 $(location fonts_customization.xml)) > $(out)",
 }
